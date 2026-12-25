@@ -1,0 +1,1 @@
+Third-party assets retain their original licenses. See [MuJoCo Menagerie](third_party/mujoco_menagerie/LICENSE) and [Unitree Go2](third_party/mujoco_menagerie/unitree_go2/LICENSE). The root MIT license applies only to project-owned material.
