@@ -1,122 +1,55 @@
-<!-- QLL-VISUALS-START -->
-<p align="center"><img src="assets/branding/banner.svg" alt="Quadruped Locomotion Lab" width="100%"></p>
-<p align="center"><a href="README.md">English</a> · <a href="README_CN.md">简体中文</a> · <a href="ROADMAP.md">Roadmap</a> · <a href="CHANGELOG.md">Changelog</a></p>
-<p align="center"><img alt="Python" src="https://img.shields.io/badge/Python-3.x-3776AB"> <img alt="MuJoCo" src="https://img.shields.io/badge/Simulation-MuJoCo-167C9B"> <img alt="Platform" src="https://img.shields.io/badge/Platform-Go2-146B8C"> <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-137b69"></a></p>
-
-## Project overview
-
-Current platform: Unitree Go2. Current stage: SRBM validation. Implemented labels indicate available scripts, not validated performance.
-
-### Research roadmap
-
-![Research roadmap](assets/diagrams/roadmap.svg)
-
-### Target architecture
-
-![Target architecture](assets/diagrams/system_architecture.svg)
-
-### Current control pipeline
-
-![Current control pipeline](assets/diagrams/control_pipeline.svg)
-
-### Platform plan
-
-![Platform plan](assets/diagrams/platform_overview.svg)
-
-<!-- QLL-VISUALS-END -->
+![Quadruped Locomotion Lab](assets/branding/banner.svg)
 
 # Quadruped Locomotion Lab
 
-**From joint-level control to cross-platform quadruped locomotion.**
+[English](README.md) | [简体中文](README_CN.md) | [Roadmap](ROADMAP.md) | [Changelog](CHANGELOG.md) | [MIT License](LICENSE)
 
-[中文介绍](README_CN.md) · [Learning roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+![License](https://img.shields.io/badge/License-MIT-blue) ![Python](https://img.shields.io/badge/Python-3.11-blue) ![MuJoCo](https://img.shields.io/badge/MuJoCo-4.2.0-teal)
 
-A Python-first learning and research project for quadruped robot motion control. Unitree Go2 is the initial simulation platform. The long-term objective is to reuse algorithms, evaluation protocols and deployment interfaces across robot platforms, rather than assume identical hardware or controller parameters.
+## Overview
 
-## Current status
+A learning and research framework from classical control to optimization, reinforcement learning and cross-platform deployment. Current platform: Unitree Go2; current learning stage: SRBM centroidal dynamics.
 
-Initial development milestone: **v0.1.0 (proposed)**. 35 learning scripts are organized into foundations, simulation basics and Go2-specific chapters. The current topic is single rigid body model (SRBM) validation and centroidal dynamics.
+**35** learning scripts (file count)
 
-| Module | Scripts | Status |
-|---|---:|---|
-| Control foundations | 5 | Implemented |
-| MuJoCo basics | 1 | Implemented |
-| Go2 model analysis | 2 | Implemented |
-| Fixed-base control | 5 | Implemented |
-| Standing control | 9 | Implemented |
-| Gait control | 12 | Implemented |
-| Centroidal dynamics | 1 | Validation in progress |
+## Roadmap
 
-Implemented means source code exists, not that every experiment has passed.
+![Roadmap](assets/diagrams/roadmap.svg)
 
-## Technical roadmap
+![Architecture](assets/diagrams/system_architecture.svg)
 
-```mermaid
-flowchart TD
- A[Joint PD and trajectory tracking] --> B[Robot modeling and dynamics]
- B --> C[Standing and gait control]
- C --> D[SRBM and centroidal dynamics]
- D --> E[QP-WBC]
- E --> F[MPC]
- F --> G[Reinforcement learning and AMP]
- G --> H[Perceptive locomotion]
- H --> I[Sim-to-real and robot adapters]
-```
+![Control pipeline](assets/diagrams/control_pipeline.svg)
 
-## Repository layout
+![Platform plan](assets/diagrams/platform_overview.svg)
 
-```text
-Quadruped-Locomotion-Lab/
-├── 01_Fundamentals/
-├── 02_Simulation_Basics/MuJoCo/
-├── 03_Robot_Platforms/Unitree_Go2/
-│   ├── 01_Model_Analysis/
-│   ├── 02_Fixed_Base_Control/
-│   ├── 03_Standing_Control/
-│   ├── 04_Gait_Control/
-│   └── 05_Centroidal_Dynamics/
-├── third_party/mujoco_menagerie/
-├── validate_project.py
-├── prepare_github.py
-├── requirements.txt
-├── README.md
-├── README_CN.md
-├── ROADMAP.md
-└── CHANGELOG.md
-```
+## Learning modules
 
-## Getting started
+- [01_Fundamentals](01_Fundamentals/) — 5 scripts
+- [02_Simulation_Basics](02_Simulation_Basics/) — 1 scripts
+- [01_Model_Analysis](03_Robot_Platforms/Unitree_Go2/01_Model_Analysis/) — 2 scripts
+- [02_Fixed_Base_Control](03_Robot_Platforms/Unitree_Go2/02_Fixed_Base_Control/) — 5 scripts
+- [03_Standing_Control](03_Robot_Platforms/Unitree_Go2/03_Standing_Control/) — 9 scripts
+- [04_Gait_Control](03_Robot_Platforms/Unitree_Go2/04_Gait_Control/) — 12 scripts
+- [05_Centroidal_Dynamics](03_Robot_Platforms/Unitree_Go2/05_Centroidal_Dynamics/) — 1 scripts
 
-Tested validation environment: Windows, Python 3.11.18, MuJoCo 4.2.0. NumPy, SciPy and Matplotlib were discoverable in the environment.
-
-Create or select a Python 3.11 environment, then install the repository dependencies:
+## Quick start
 
 ```bash
 python -m pip install -r requirements.txt
 python validate_project.py
-```
-
-Run the examples from the repository root, or open the project in PyCharm and run individual scripts:
-
-```bash
 python 01_Fundamentals/v01_single_joint_pd.py
-python 03_Robot_Platforms/Unitree_Go2/01_Model_Analysis/02_model_inspection.py
 ```
 
-For visualization, use a desktop environment with working graphics support. Close the viewer to end interactive examples when appropriate. Keep the third-party model assets and their directory structure intact.
+## Engineering validation
 
-## Validation and reproducibility
+**20261225_172756** — 130 checks: 130 PASS, 0 WARN, 0 FAIL, 0 SKIP
 
-On 2026-12-25, the project validator reported 128 passes, 2 warnings and 0 failures across 130 checks. All 35 scripts compiled. The single-joint and Go2 XML models loaded and initialized; Go2 dimensions were nq=19, nv=18, nu=12. The two warnings concerned the project license and ignored validation reports; the ignore configuration was subsequently updated, but a fresh validation report has not been supplied.
+The report covers 35 learning scripts. Known retest environment: Python 3.11.18, MuJoCo 4.2.0; Go2 dimensions nq=19, nv=18, nu=12. These checks do not certify controller performance or hardware deployment.
 
-These checks do not establish controller performance or successful execution of every script. Key runtime tests and repeatable gait benchmarks remain necessary. Historical experiment outputs are retained separately from the migrated repository.
+## Next steps
 
-Future benchmarks will report tracking RMSE, body attitude and height errors, contact consistency, distance and velocity, fall rate, torque saturation, and energy metrics under matched conditions and multiple seeds where applicable.
+Desired body wrench, contact force distribution, friction constraints and dynamic trot; then QP-WBC, MPC, reinforcement learning and platform adapters. Other platforms and hardware deployment remain unverified.
 
-## Platform support
+## License
 
-Go2 is the only platform currently represented by implemented learning scripts. Other quadrupeds are future targets, subject to model availability, SDK access, actuator interfaces, permissions and safety requirements. No physical robot deployment is claimed.
-
-## License and third-party assets
-
-A project license has not yet been selected. Do not assume permission to redistribute this project. Preserve upstream MuJoCo Menagerie notices and asset-specific licenses. Review ownership and publication permission before making the repository public.
+Project-owned material authorized for release is under the [MIT License](LICENSE). Third-party models retain their original licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).

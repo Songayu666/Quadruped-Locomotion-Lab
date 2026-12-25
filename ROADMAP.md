@@ -292,3 +292,13 @@ Quadruped-Locomotion-Lab/
 近期任务：验证 SRBM 预测与仿真测量的一致性；实现 `02_desired_wrench.py`，再开展 `03_contact_force_distribution.py`、`04_friction_constraints.py`、`05_dynamic_trot.py`。后四项均未实现。先完成模型与符号约定验证，再进入闭环控制。
 
 工程验收：35 个脚本语法检查和两种模型初始化已通过；控制程序运行验证、性能基准、许可证审查和首次 GitHub 发布仍待完成。
+
+<!-- V3 STATUS -->
+
+## 最新工程状态 / Latest validation
+
+- 20261225_172756: 130 checks: 130 PASS, 0 WARN, 0 FAIL, 0 SKIP; 35 scripts covered.
+- Public repository; MIT license for authorized project-owned material.
+- Current learning stage: SRBM; runtime performance remains separately evaluated.
+
+<!-- END V3 STATUS -->
