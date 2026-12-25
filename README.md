@@ -1,3 +1,30 @@
+<!-- QLL-VISUALS-START -->
+<p align="center"><img src="assets/branding/banner.svg" alt="Quadruped Locomotion Lab" width="100%"></p>
+<p align="center"><a href="README.md">English</a> · <a href="README_CN.md">简体中文</a> · <a href="ROADMAP.md">Roadmap</a> · <a href="CHANGELOG.md">Changelog</a></p>
+<p align="center"><img alt="Python" src="https://img.shields.io/badge/Python-3.x-3776AB"> <img alt="MuJoCo" src="https://img.shields.io/badge/Simulation-MuJoCo-167C9B"> <img alt="Platform" src="https://img.shields.io/badge/Platform-Go2-146B8C"></p>
+
+## Project overview
+
+Current platform: Unitree Go2. Current stage: SRBM validation. Implemented labels indicate available scripts, not validated performance.
+
+### Research roadmap
+
+![Research roadmap](assets/diagrams/roadmap.svg)
+
+### Target architecture
+
+![Target architecture](assets/diagrams/system_architecture.svg)
+
+### Current control pipeline
+
+![Current control pipeline](assets/diagrams/control_pipeline.svg)
+
+### Platform plan
+
+![Platform plan](assets/diagrams/platform_overview.svg)
+
+<!-- QLL-VISUALS-END -->
+
 # Quadruped Locomotion Lab
 
 **From joint-level control to cross-platform quadruped locomotion.**

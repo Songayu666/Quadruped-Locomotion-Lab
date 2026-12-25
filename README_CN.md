@@ -1,3 +1,30 @@
+<!-- QLL-VISUALS-START -->
+<p align="center"><img src="assets/branding/banner.svg" alt="Quadruped Locomotion Lab" width="100%"></p>
+<p align="center"><a href="README.md">English</a> · <a href="README_CN.md">简体中文</a> · <a href="ROADMAP.md">Roadmap</a> · <a href="CHANGELOG.md">Changelog</a></p>
+<p align="center"><img alt="Python" src="https://img.shields.io/badge/Python-3.x-3776AB"> <img alt="MuJoCo" src="https://img.shields.io/badge/Simulation-MuJoCo-167C9B"> <img alt="Platform" src="https://img.shields.io/badge/Platform-Go2-146B8C"></p>
+
+## 项目概览
+
+当前平台：Unitree Go2；当前阶段：SRBM 质心动力学验证。以下路线图区分已有程序和未来规划，不代表全部实验已经验证。
+
+### 技术路线
+
+![Research roadmap](assets/diagrams/roadmap.svg)
+
+### 目标控制架构
+
+![Target architecture](assets/diagrams/system_architecture.svg)
+
+### 当前控制流程
+
+![Current control pipeline](assets/diagrams/control_pipeline.svg)
+
+### 平台规划
+
+![Platform plan](assets/diagrams/platform_overview.svg)
+
+<!-- QLL-VISUALS-END -->
+
 # Quadruped Locomotion Lab
 
 **从关节级控制到跨平台四足机器人运动控制。**
