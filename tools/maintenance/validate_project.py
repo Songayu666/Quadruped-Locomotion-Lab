@@ -32,7 +32,7 @@ import xml.etree.ElementTree as ET
 # 1. Configuration
 # ==================================================
 
-ROOT = Path(__file__).resolve().parent
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "01_Fundamentals").is_dir() and (p / "README.md").is_file())
 
 REPORT_DIR = ROOT / "validation_reports"
 

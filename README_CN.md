@@ -36,7 +36,7 @@
 
 ```bash
 python -m pip install -r requirements.txt
-python validate_project.py
+python tools/maintenance/validate_project.py
 python 01_Fundamentals/v01_single_joint_pd.py
 ```
 

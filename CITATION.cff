@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the repository."
+title: "Quadruped Locomotion Lab"
+type: software
+authors:
+  - name: Songayu666
+repository-code: "https://github.com/Songayu666/Quadruped-Locomotion-Lab"
+license: MIT

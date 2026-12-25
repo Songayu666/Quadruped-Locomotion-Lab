@@ -2,8 +2,8 @@ from pathlib import Path
 from datetime import datetime
 import html, shutil, subprocess
 
-ROOT = Path(__file__).resolve().parent
-APPLY = False  # True writes local files; never pushes automatically
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "01_Fundamentals").is_dir() and (p / "README.md").is_file())
+APPLY = True # True writes local files; never pushes automatically
 NAVY='#0b1729'; CYAN='#55d6ed'; WHITE='#edf6ff'; MUTED='#a5bdd1'
 def txt(x,y,s,size=20,color=WHITE,weight='normal',anchor='start'):
     return f'<text x="{x}" y="{y}" font-family="Arial, sans-serif" font-size="{size}" font-weight="{weight}" fill="{color}" text-anchor="{anchor}">{html.escape(s)}</text>'

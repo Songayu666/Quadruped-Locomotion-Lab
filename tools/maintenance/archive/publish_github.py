@@ -5,7 +5,7 @@ import sys
 import json
 import webbrowser
 
-ROOT = Path(__file__).resolve().parent
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "01_Fundamentals").is_dir() and (p / "README.md").is_file())
 APPLY = True
 OWNER = 'Songayu666'
 NAME = 'Quadruped-Locomotion-Lab'
@@ -126,6 +126,7 @@ def main():
     webbrowser.open(URL)
 
 if __name__ == '__main__':
+    raise SystemExit('Archived tool: do not run for routine updates.')
     try:
         main()
     except Exception as e:

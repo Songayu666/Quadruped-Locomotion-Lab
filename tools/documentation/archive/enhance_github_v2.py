@@ -2,7 +2,7 @@ from pathlib import Path
 from datetime import datetime
 import html, shutil, subprocess
 
-ROOT = Path(__file__).resolve().parent
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "01_Fundamentals").is_dir() and (p / "README.md").is_file())
 APPLY = True
 CONFIRM_MIT_RIGHTS = True  # Set True only if you own or can license the project code.
 COPYRIGHT = '2026 Songayu666'  # True writes local files; never pushes automatically
