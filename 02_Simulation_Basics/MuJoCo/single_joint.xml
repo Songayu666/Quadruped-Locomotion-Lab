@@ -1,0 +1,66 @@
+<mujoco model="single_joint_robot">
+
+    <!-- 1. Simulation parameters -->
+    <option timestep="0.001"
+            gravity="0 0 -9.81"
+            integrator="Euler"/>
+
+    <!-- 2. Default properties -->
+    <default>
+        <joint damping="0.1"/>
+        <geom friction="0.8 0.1 0.1"/>
+    </default>
+
+    <!-- 3. World -->
+    <worldbody>
+
+        <light pos="0 0 3"/>
+
+        <!-- Ground -->
+        <geom name="floor"
+              type="plane"
+              size="3 3 0.1"
+              rgba="0.8 0.8 0.8 1"/>
+
+        <!-- Fixed base -->
+        <body name="base" pos="0 0 0.6">
+
+            <geom type="box"
+                  size="0.08 0.08 0.04"
+                  rgba="0.5 0.5 0.5 1"/>
+
+            <!-- Moving link -->
+            <body name="link" pos="0 0 -0.04">
+
+                <joint name="joint1"
+                       type="hinge"
+                       axis="0 1 0"
+                       damping="0.1"
+                       limited="true"
+                       range="-120 120"/>
+
+                <geom name="arm"
+                      type="capsule"
+                      fromto="0 0 0 0 0 -0.4"
+                      size="0.025"
+                      mass="1.0"
+                      rgba="0.2 0.5 0.9 1"/>
+
+            </body>
+
+        </body>
+
+    </worldbody>
+
+    <!-- 4. Motor actuator -->
+    <actuator>
+
+        <motor name="motor1"
+               joint="joint1"
+               gear="1"
+               ctrllimited="true"
+               ctrlrange="-30 30"/>
+
+    </actuator>
+
+</mujoco>
